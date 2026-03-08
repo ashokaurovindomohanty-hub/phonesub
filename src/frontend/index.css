@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ──────────────────────────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2-variations"),
+       url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit[wght].woff2") format("woff2-variations"),
+       url("/assets/fonts/Outfit[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* ── Core Palette (Dark iOS) ── */
+    --background: 0.1 0.015 270;
+    --foreground: 0.97 0.01 270;
+
+    --card: 0.14 0.02 270;
+    --card-foreground: 0.97 0.01 270;
+
+    --popover: 0.16 0.025 270;
+    --popover-foreground: 0.97 0.01 270;
+
+    /* Primary: vibrant indigo */
+    --primary: 0.62 0.22 270;
+    --primary-foreground: 0.99 0 0;
+
+    /* Secondary: softer violet */
+    --secondary: 0.18 0.03 270;
+    --secondary-foreground: 0.85 0.05 270;
+
+    --muted: 0.18 0.02 270;
+    --muted-foreground: 0.56 0.04 270;
+
+    /* Accent: electric violet */
+    --accent: 0.22 0.04 270;
+    --accent-foreground: 0.92 0.06 270;
+
+    /* Destructive */
+    --destructive: 0.62 0.23 25;
+    --destructive-foreground: 0.99 0 0;
+
+    /* Success */
+    --success: 0.72 0.2 145;
+    --success-foreground: 0.99 0 0;
+
+    /* Warning */
+    --warning: 0.78 0.18 75;
+    --warning-foreground: 0.12 0 0;
+
+    --border: 0.24 0.03 270;
+    --input: 0.2 0.03 270;
+    --ring: 0.62 0.22 270;
+
+    /* Charts */
+    --chart-1: 0.62 0.22 270;
+    --chart-2: 0.7 0.19 145;
+    --chart-3: 0.7 0.18 25;
+    --chart-4: 0.75 0.15 200;
+    --chart-5: 0.72 0.2 310;
+
+    /* Sidebar */
+    --sidebar: 0.12 0.018 270;
+    --sidebar-foreground: 0.97 0.01 270;
+    --sidebar-primary: 0.62 0.22 270;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.18 0.03 270;
+    --sidebar-accent-foreground: 0.85 0.05 270;
+    --sidebar-border: 0.24 0.03 270;
+    --sidebar-ring: 0.62 0.22 270;
+
+    /* Custom app tokens */
+    --glow-primary: oklch(0.62 0.22 270 / 0.35);
+    --glow-success: oklch(0.72 0.2 145 / 0.3);
+    --glass-bg: oklch(0.16 0.025 270 / 0.8);
+    --glass-border: oklch(0.35 0.06 270 / 0.4);
+    --nav-height: 64px;
+    --tab-height: 80px;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+  }
+
+  /* iOS-style smooth scrolling */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Remove tap highlight on iOS */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  /* Glass morphism */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+  }
+
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: 0 0 30px var(--glow-primary), 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  .glow-success {
+    box-shadow: 0 0 20px var(--glow-success);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, oklch(0.75 0.22 270), oklch(0.72 0.2 310));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, oklch(0.85 0.15 75), oklch(0.78 0.22 60));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Mesh gradient background */
+  .mesh-bg {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 0%, oklch(0.25 0.06 270 / 0.6) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 100%, oklch(0.22 0.08 310 / 0.5) 0%, transparent 60%),
+      oklch(0.1 0.015 270);
+  }
+
+  /* Safe area padding */
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 16px);
+  }
+
+  .pt-safe {
+    padding-top: max(env(safe-area-inset-top), 16px);
+  }
+
+  /* Shimmer animation */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(0.18 0.02 270) 0%,
+      oklch(0.24 0.04 270) 50%,
+      oklch(0.18 0.02 270) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  /* Pulse glow */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px var(--glow-primary); }
+    50% { box-shadow: 0 0 40px var(--glow-primary), 0 0 60px oklch(0.62 0.22 310 / 0.2); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Scale spring */
+  .press-scale {
+    transition: transform 0.1s ease;
+  }
+  .press-scale:active {
+    transform: scale(0.97);
+  }
+}
